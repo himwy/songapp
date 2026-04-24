@@ -1,0 +1,17 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# model + data artifacts
+backend/model.pkl
+backend/songs_normalize.csv
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

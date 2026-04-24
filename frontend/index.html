@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>hit / miss — will it chart?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <span class="mark">hit&nbsp;/&nbsp;miss</span>
+    <span class="course">
+      <span class="code">COM3107</span>
+      <span class="sep">·</span>
+      <span class="course-name">Machine Learning Techniques &amp; Applications</span>
+    </span>
+    <span class="meta"><span class="dot"></span>pop&nbsp;predictor&nbsp;№&nbsp;01</span>
+  </header>
+
+  <main>
+    <!-- ========== IDLE STATE ========== -->
+    <section class="stage" id="stage-idle">
+      <p class="eyebrow">A classifier for chart potential.</p>
+
+      <h1 class="display">
+        Will it
+        <span class="italic">hit</span>?
+      </h1>
+
+      <p class="lede">
+        Paste a Spotify track link — we'll pull its audio features from
+        ReccoBeats and let an XGBoost model decide its fate. Or dial the
+        numbers in by hand.
+      </p>
+
+      <div class="search">
+        <span class="prompt">→</span>
+        <input
+          id="q"
+          type="text"
+          placeholder="paste a spotify link, e.g. open.spotify.com/track/0VjIjW4…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="hint" id="search-hint"></span>
+      </div>
+
+      <div class="loaded hidden" id="loaded"></div>
+
+      <div class="rule"><span>or enter it yourself</span></div>
+
+      <div class="sliders" id="sliders"></div>
+
+      <div class="actions">
+        <button class="btn" id="predict-btn">predict</button>
+        <button class="btn ghost" id="reset-btn">reset</button>
+      </div>
+    </section>
+
+    <!-- ========== RESULT STATE ========== -->
+    <section class="stage hidden" id="stage-result">
+      <p class="eyebrow" id="result-eyebrow">verdict</p>
+
+      <div class="figure">
+        <span class="num" id="result-num">00</span><span class="pct">%</span>
+      </div>
+
+      <p class="verdict" id="result-verdict">—</p>
+      <p class="subject" id="result-subject"></p>
+
+      <button class="btn ghost" id="again-btn">try another</button>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span>xgboost • tunebat</span>
+    <span id="status" class="status">ready</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
